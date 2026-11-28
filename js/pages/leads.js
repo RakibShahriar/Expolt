@@ -966,7 +966,7 @@
     const appr = s.needs && s.appr && s.appr.status === 'approved' ? s.appr : null;
     const terms = {
       Retail: 'Booking money confirms the order and a money receipt is issued. The balance is payable before delivery. The actual VIN is assigned only after 100% payment.',
-      Bank: 'Customer equity is paid to Noor Autos and the balance is disbursed by the financing bank after sanction. The vehicle is registered with bank co-registration at BRTA. The actual VIN is assigned after 100% payment (including disbursement).',
+      Bank: 'Customer equity is paid to Expo Technologies and the balance is disbursed by the financing bank after sanction. The vehicle is registered with bank co-registration at BRTA. The actual VIN is assigned after 100% payment (including disbursement).',
       Corporate: 'The order is confirmed by the company\'s Purchase Order / Award Letter / Letter of Intent. Payment as per the agreed corporate terms; the actual VIN is assigned after full payment or approved credit.',
     }[q.channel] || '';
     const html = `
@@ -1564,7 +1564,7 @@
     const hist = (l.history || []).slice(0, 25);
     const closed = isClosed(l);
     const notes = (l.noteLog || []).concat(l.notes ? [{ text: l.notes, at: null, by: '' }] : []);
-    const greeting = `Assalamu Alaikum ${l.name}, this is ${consultant ? consultant.name : 'the sales team'} from ${NA.db.settings.company || 'Noor Autos'} (BYD).`;
+    const greeting = `Assalamu Alaikum ${l.name}, this is ${consultant ? consultant.name : 'the sales team'} from ${NA.db.settings.company || 'Expo Technologies'}.`;
     const row = (label, value, extra) => `<div class="gl-row"><span class="gl-label grow">${esc(label)}</span><span class="gl-value">${value}</span>${extra || ''}</div>`;
 
     const actions = ui.btn('Edit', { icon: 'edit', act: 'edit-contact' })

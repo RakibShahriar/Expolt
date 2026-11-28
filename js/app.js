@@ -106,8 +106,8 @@
     document.getElementById('app').innerHTML = `
       <aside class="sidebar">
         <div class="brand">
-          <a href="#/dashboard"><img class="noor logo-ink" src="assets/noor-logo.png" alt="Noor Autos & Imports Ltd"/></a>
-          <div class="byd"><img src="assets/byd-logo.png" alt="BYD"/> Authorized dealer</div>
+          <a href="#/dashboard" class="brand-lockup" aria-label="Expo Technologies"><img src="assets/expo-logo.png" alt=""/><span class="brand-name"><b>Expo</b> Technologies</span></a>
+          <div class="brand-sub">A concern of Livenger Group</div>
         </div>
         <nav class="nav"></nav>
         <div class="sidebar-foot clickable" title="You · appearance · sign out"></div>

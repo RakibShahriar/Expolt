@@ -1,4 +1,4 @@
-# Putting Noor Autos on Vercel
+# Putting Expo Technologies on Vercel
 
 The online version runs the same `server.py` as the office version, with the same roles and approval rules. The
 differences: Vercel serves the pages, `api/index.py` answers the requests, and the data is kept in a Postgres database,
@@ -33,7 +33,7 @@ Director. Import the project into Vercel (step 1 below) and stop there.
    deploying. The tables are created automatically on the first visit.
 5. **Add your staff** as in README.md (People, then Settings → Sign-in and roles). Online, PINs need at least 6 digits.
 
-To use your own address, such as `dms.noorautos.com`, add it under **Settings → Domains**.
+To use your own address, such as `dms.expotechnologies.com`, add it under **Settings → Domains**.
 
 ## Moving data from the office server (optional)
 

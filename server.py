@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Noor Autos DMS: shared office server.
+Expo Technologies DMS: shared office server.
 
 Run this on one office computer. Everyone else opens the address it prints
 (e.g. http://192.168.1.20:8765) in their browser and signs in with a PIN.
@@ -1028,7 +1028,7 @@ def backup_file_json(db):
         data.setdefault(c, [])
     data.setdefault('settings', {})
     data['counters'] = json.loads(kv_get(db, 'counters', '{}'))
-    data['meta'] = dict(data.get('meta') if isinstance(data.get('meta'), dict) else {}, app='Noor Autos DMS', by='Daily server backup',
+    data['meta'] = dict(data.get('meta') if isinstance(data.get('meta'), dict) else {}, app='Expo Technologies DMS', by='Daily server backup',
                         exportedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'))
     return json.dumps(data, separators=(',', ':'))
 
@@ -1226,7 +1226,7 @@ def app(environ, start_response):
 
 
 class Handler(Api, http.server.SimpleHTTPRequestHandler):
-    server_version = 'NoorAutosDMS/1.0'
+    server_version = 'ExpoTechDMS/1.0'
 
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=ROOT, **kw)
@@ -1660,7 +1660,7 @@ def import_sqlite(path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Noor Autos DMS shared server')
+    ap = argparse.ArgumentParser(description='Expo Technologies DMS shared server')
     ap.add_argument('--port', type=int, default=int(os.environ.get('NA_PORT', 8765)))
     ap.add_argument('--host', default=os.environ.get('NA_HOST', '0.0.0.0'), help='0.0.0.0 = reachable from the office network')
     ap.add_argument('--import-sqlite', metavar='FILE', help='copy an office data file into the database at DATABASE_URL, then stop')
@@ -1679,7 +1679,7 @@ def main():
         sys.exit(1)
 
     print('')
-    print('  Noor Autos DMS: shared server is running')
+    print('  Expo Technologies DMS: shared server is running')
     print('  -----------------------------------------')
     print('  On this computer:      http://localhost:%d' % args.port)
     if args.host in ('0.0.0.0', ''):

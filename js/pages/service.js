@@ -758,8 +758,8 @@
     const v = NA.vehicle(b.vehicleId);
     const s = bkState(b);
     const msg = s === 'no_show'
-      ? `Dear ${c.name || 'customer'}, this is Noor Autos (BYD). We missed you at the workshop on ${fmt.date(b.date)}. Reply with a day and time that suits you and we will book it (booking ${b.code}).`
-      : `Dear ${c.name || 'customer'}, this is Noor Autos (BYD). A reminder of your ${String(b.type || 'service').toLowerCase()} appointment${v ? ' for your ' + NA.modelName(v.modelId) : ''} on ${fmt.date(b.date)} at ${b.time} at our Gulshan workshop (booking ${b.code}). Reply if you need another time.`;
+      ? `Dear ${c.name || 'customer'}, this is Expo Technologies. We missed you at the workshop on ${fmt.date(b.date)}. Reply with a day and time that suits you and we will book it (booking ${b.code}).`
+      : `Dear ${c.name || 'customer'}, this is Expo Technologies. A reminder of your ${String(b.type || 'service').toLowerCase()} appointment${v ? ' for your ' + NA.modelName(v.modelId) : ''} on ${fmt.date(b.date)} at ${b.time} at our Gulshan workshop (booking ${b.code}). Reply if you need another time.`;
     const wa = c.mobile ? `<a class="btn btn-sm btn-ghost" target="_blank" rel="noopener" href="${esc(waLink(c.mobile, msg))}" title="Send a WhatsApp message">${NA.icon('whatsapp', 15)}${s === 'no_show' ? 'Message' : 'Remind'}</a>` : '';
     if ((s === 'booked' || s === 'no_show') && canWork()) {
       return `<div class="sv-acts">${s === 'booked' ? ui.btn('Check in', { kind: 'plain', size: 'sm', act: 'checkin', attrs: `data-id="${esc(b.id)}" title="The car has arrived: open the job card"` }) : ''}${wa}${ui.btn(s === 'no_show' ? 'Rebook' : 'Move', { kind: 'ghost', size: 'sm', act: 'bk-move', attrs: `data-id="${esc(b.id)}" title="Change the day or time (keeps the booking number)"` })}<button class="icon-btn" data-act="bk-cancel" data-id="${esc(b.id)}" title="Cancel booking" aria-label="Cancel booking">${NA.icon('x', 16)}</button></div>`;
@@ -1187,7 +1187,7 @@
   function agreeEstimate(jc) {
     const t = totals(jc);
     const c = NA.customer(jc.customerId) || {};
-    const msg = `Dear ${c.name || 'customer'}, this is Noor Autos (BYD) about your car (job ${jc.code}). The work will cost about ${fmt.money(t.total)} including VAT. Please reply YES to go ahead.`;
+    const msg = `Dear ${c.name || 'customer'}, this is Expo Technologies about your car (job ${jc.code}). The work will cost about ${fmt.money(t.total)} including VAT. Please reply YES to go ahead.`;
     ui.formModal({
       title: 'Customer agreed', size: 'sm', submitLabel: 'Save',
       intro: `<div class="sv-est"><span class="muted small">Expected bill</span><div class="sv-big">${fmt.money(t.total)}</div>
@@ -1993,7 +1993,7 @@
 
   function carList(jc, c, v, booking) {
     const rows = [];
-    if (jc.customerId) rows.push(`<div class="gl-row"><span class="gl-main"><b>${esc(c.name || '—')}</b><small>${esc(c.mobile || '')}</small></span><span class="row gap-4">${contactBtns(c.mobile, `Dear ${c.name || 'customer'}, an update on your car at Noor Autos (job ${jc.code}): `)}</span></div>`);
+    if (jc.customerId) rows.push(`<div class="gl-row"><span class="gl-main"><b>${esc(c.name || '—')}</b><small>${esc(c.mobile || '')}</small></span><span class="row gap-4">${contactBtns(c.mobile, `Dear ${c.name || 'customer'}, an update on your car at Expo Technologies (job ${jc.code}): `)}</span></div>`);
     else rows.push(`<div class="gl-row"><span class="gl-main"><b>Our own car</b><small>${esc((jc.internal && jc.internal.reason) || 'No customer to bill')}${jc.internal && jc.internal.buyerId ? ' · sold to ' + esc(NA.customerName(jc.internal.buyerId)) : ''}</small></span></div>`);
     if (v) {
       const inner = `<span class="gl-main"><b>${esc(NA.modelName(v.modelId))}${v.color ? ' · ' + esc(v.color) : ''}</b><small>${esc(v.regNo || 'No registration yet')} · <span class="mono">${esc(v.vin || '')}</span></small></span>`;
@@ -2287,14 +2287,14 @@
   function followUpMessage(f, c, v, jc) {
     const name = c.name || 'customer';
     const car = v ? ' for your ' + NA.modelName(v.modelId) + (v.regNo ? ' (' + v.regNo + ')' : '') : '';
-    if (f.type === 'Satisfaction Call') return `Dear ${name}, thank you for choosing Noor Autos (BYD). How was your experience${jc ? ' with service ' + jc.code : ''}? Please reply with a rating from 1 to 5.`;
-    if (f.type === 'Complaint') return `Dear ${name}, this is Noor Autos (BYD). We are sorry your last visit did not go well and we would like to put it right. When is a good time to call you?`;
+    if (f.type === 'Satisfaction Call') return `Dear ${name}, thank you for choosing Expo Technologies. How was your experience${jc ? ' with service ' + jc.code : ''}? Please reply with a rating from 1 to 5.`;
+    if (f.type === 'Complaint') return `Dear ${name}, this is Expo Technologies. We are sorry your last visit did not go well and we would like to put it right. When is a good time to call you?`;
     if (f.type === 'Bounced payment') {
       const inv = f.invoiceId ? NA.get('invoices', f.invoiceId) : null;
-      return `Dear ${name}, this is Noor Autos (BYD). Your payment of ${fmt.money(f.amount)}${inv ? ' for service bill ' + inv.no : ''} did not reach us. Please let us know when you can pay it again.`;
+      return `Dear ${name}, this is Expo Technologies. Your payment of ${fmt.money(f.amount)}${inv ? ' for service bill ' + inv.no : ''} did not reach us. Please let us know when you can pay it again.`;
     }
     const what = { 'Service Reminder': 'your next service is', 'Warranty Renewal': 'your warranty renewal is', 'Insurance Renewal': 'your insurance renewal is', 'Registration Renewal': 'your registration renewal is' }[f.type] || 'your appointment is';
-    return `Dear ${name}, a friendly reminder from Noor Autos (BYD): ${what} due${car}. Reply and we will book a time for you.`;
+    return `Dear ${name}, a friendly reminder from Expo Technologies: ${what} due${car}. Reply and we will book a time for you.`;
   }
 
   function tabFollowUps(body) {
@@ -2561,7 +2561,7 @@
     ui.print('Job card ' + jc.code, `
       <h1>Workshop job card ${esc(jc.code)}</h1>
       <div class="muted">Opened ${fmt.date(jc.openedAt)} · ${esc(jc.type || '')} · ${esc(jobStatus(jc)[0])} · ${jc.billing === 'warranty' ? 'Warranty' : isInternal(jc) ? 'Our own car' : 'Customer pays'}</div>
-      ${isInternal(jc) ? `<p><b>Our own car</b>${jc.internal && jc.internal.reason ? ' — ' + esc(jc.internal.reason) : ''}</p>${v ? partyBlock({ name: 'Noor Autos' }, v, odoText(jc)) : ''}` : partyBlock(c, v, odoText(jc))}
+      ${isInternal(jc) ? `<p><b>Our own car</b>${jc.internal && jc.internal.reason ? ' — ' + esc(jc.internal.reason) : ''}</p>${v ? partyBlock({ name: 'Expo Technologies' }, v, odoText(jc)) : ''}` : partyBlock(c, v, odoText(jc))}
       <table><tr><th style="width:25%">Complaint</th><td>${esc(jc.complaint || '')}</td></tr>
         <tr><th>What we found and did</th><td style="height:60px">${esc(jc.diagnosis || '')}</td></tr>
         <tr><th>Technician</th><td>${esc(NA.staffName(jc.technicianId))}</td></tr>
@@ -2595,7 +2595,7 @@
     const c = NA.customer(w.customerId) || {}; const v = NA.vehicle(w.vehicleId);
     ui.print('Warranty certificate ' + w.code, `
       <h1 style="text-align:center;margin-top:10px">Certificate of Warranty</h1>
-      <p style="text-align:center" class="muted">${esc(settings().company)} — Authorized BYD Dealer, Bangladesh</p>
+      <p style="text-align:center" class="muted">${esc(settings().company)} — A concern of Livenger Group</p>
       <table>
         <tr><th style="width:35%">Certificate no.</th><td><b>${esc(w.code)}</b></td></tr>
         <tr><th>Owner</th><td>${esc(c.name || '—')}<br>${esc(c.mobile || '')} · ${esc(c.address || '')}</td></tr>

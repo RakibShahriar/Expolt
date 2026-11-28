@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Demo data — a realistic month at Noor Autos so every screen has life.
+   Demo data — a realistic month at Expo Technologies so every screen has life.
    Everything is consistent with the business rules in core.js
    (e.g. a VIN is only linked to an order once it is 100% paid).
    Settings → "Start fresh" wipes this and starts with an empty system.

@@ -1950,7 +1950,7 @@
       p.receivedBy ? glRow({ title: refund ? 'Paid out by' : 'Received by', value: esc(p.receivedBy) }) : '',
       p.printedAt ? glRow({ title: 'Printed', value: esc(plural(num(p.printCount) || 1, 'time')), valueSub: 'first by ' + esc(p.printedBy || '—') }) : '',
     ].join('');
-    const msg = `${settings().company || 'Noor Autos'} — ${refund ? 'refund' : 'money receipt'} ${p.receiptNo || ''}: ${M(amt)} ${refund ? 'paid to you' : 'received'} on ${NA.fmt.date(p.date)}${o ? ' for ' + o.code : ''}. Thank you.`;
+    const msg = `${settings().company || 'Expo Technologies'} — ${refund ? 'refund' : 'money receipt'} ${p.receiptNo || ''}: ${M(amt)} ${refund ? 'paid to you' : 'received'} on ${NA.fmt.date(p.date)}${o ? ' for ' + o.code : ''}. Thank you.`;
     const wa = c.mobile ? `<a class="btn btn-ghost" href="${esc(waLink(c.mobile, msg))}" target="_blank" rel="noopener">${NA.icon('whatsapp', 16)}Share on WhatsApp</a>` : '';
     const el = NA.ui.modal({
       title: (refund ? 'Refund voucher ' : 'Money receipt ') + (p.receiptNo || ''), size: 'sm', subtitle: esc(refund ? 'Money paid back to the customer' : 'Customer payment'),

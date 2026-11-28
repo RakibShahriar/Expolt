@@ -2101,7 +2101,7 @@
 
   /* ---------------------------------------------------------------- page */
   const SUBTITLE = {
-    hr: 'Everyone who works at Noor Autos, and how to reach them.',
+    hr: 'Everyone who works at Expo Technologies, and how to reach them.',
     attendance: 'Mark who came in each day. Friday is the weekly holiday.',
     leave: 'Leave requests, and how much leave each person has left this year.',
     payroll: 'Admin & HR prepares it, the Managing Director approves it, Accounts pays it.',

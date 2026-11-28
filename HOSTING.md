@@ -1,4 +1,4 @@
-# Putting Noor Autos on a server
+# Putting Expo Technologies on a server
 
 This system is one small program (`server.py`, Python 3) plus the web pages. All the data lives in one database file
 that the program creates the first time it starts. Nothing else needs to be installed: no database server, no
@@ -21,12 +21,12 @@ program to keep running with its own database file. Rent a **VPS** (virtual priv
 1. **A VPS** with Ubuntu 24.04 LTS, 1 CPU, 1–2 GB memory and 25 GB disk is plenty. Pick a data centre close to
    Bangladesh (Singapore or India). Any of these work: DigitalOcean, Vultr, Hetzner, Linode/Akamai, AWS Lightsail.
    Switch on the provider's automatic **weekly backups** (small extra cost).
-2. **An address for it**, for example `dms.noorautos.com`. If you already own a domain, a sub-domain is free:
+2. **An address for it**, for example `dms.expotechnologies.com`. If you already own a domain, a sub-domain is free:
    ask whoever manages it to add an **A record** `dms` pointing to the server's IP address.
 
 ## Giving it to someone to install
 
-Send them the zip file (`Noor Autos DMS v2.1.zip`) and this file, and tell them:
+Send them the zip file (`Expo Technologies DMS v2.1.zip`) and this file, and tell them:
 
 > Please install this on an Ubuntu VPS following HOSTING.md, at `https://dms.ourdomain.com`, with HTTPS.
 > Do not open port 8765 to the internet. Do not choose the demo data. Send me the address when it is ready.
@@ -48,8 +48,8 @@ sudo useradd --system --create-home --home-dir /opt/noor-dms noordms
 **2. Copy the program**: upload the zip to the server (with `scp` or an SFTP app such as FileZilla), then:
 
 ```bash
-sudo unzip "Noor Autos DMS v2.1.zip" -d /opt/noor-dms
-sudo mv "/opt/noor-dms/Noor Autos DMS" /opt/noor-dms/app
+sudo unzip "Expo Technologies DMS v2.1.zip" -d /opt/noor-dms
+sudo mv "/opt/noor-dms/Expo Technologies DMS" /opt/noor-dms/app
 sudo mkdir -p /opt/noor-dms/data
 sudo chown -R noordms:noordms /opt/noor-dms
 ```
@@ -59,7 +59,7 @@ sudo chown -R noordms:noordms /opt/noor-dms
 
 ```ini
 [Unit]
-Description=Noor Autos DMS
+Description=Expo Technologies DMS
 After=network.target
 
 [Service]

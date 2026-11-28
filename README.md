@@ -1,6 +1,6 @@
-# Noor Autos
+# Expo Technologies
 
-The dealership system for **Noor Autos & Imports Ltd**, an authorized BYD dealer in Bangladesh.
+The dealership system for **Expo Technologies**, an authorized BYD dealer in Bangladesh.
 It follows the *NAIL Business Process Flowchart* and adds the management approvals, role-based access and back
 office the flowchart left out.
 

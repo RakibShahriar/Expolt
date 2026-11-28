@@ -360,7 +360,7 @@
   function authPage(inner, wide) {
     document.getElementById('app').innerHTML = `
       <div class="auth-screen"><div class="auth-card card${wide ? ' auth-wide' : ''}">
-        <div class="auth-brand"><img class="logo-ink" src="assets/noor-logo.png" alt="Noor Autos & Imports Ltd"/><div class="byd"><img src="assets/byd-logo.png" alt="BYD"/> Authorized dealer · Bangladesh</div></div>
+        <div class="auth-brand"><span class="brand-lockup" aria-label="Expo Technologies"><img src="assets/expo-logo.png" alt=""/><span class="brand-name"><b>Expo</b> Technologies</span></span><div class="brand-sub">A concern of Livenger Group</div></div>
         ${inner}
       </div></div>`;
     return document.querySelector('.auth-card');
@@ -436,7 +436,7 @@
         <div class="field"><label>Start with</label>
           ${opt('empty', 'An empty system', 'Begin entering your real business from zero.', true)}
           ${local ? opt('browser', 'The data already in this browser', 'Moves what you have entered so far onto the server (' + esc(count(local)) + ').', false) : ''}
-          ${opt('demo', 'Demo data', 'A sample month of Noor Autos records, for training.', false)}
+          ${opt('demo', 'Demo data', 'A sample month of Expo Technologies records, for training.', false)}
         </div>
         <div class="field"><label>Your name</label><input name="name" required maxlength="60" list="setupStaff" placeholder="e.g. Shahnoor Sanjid" autocomplete="name"/><datalist id="setupStaff"></datalist>
           <small class="help">Use the same name as in the staff list, so your work is linked to you.</small></div>

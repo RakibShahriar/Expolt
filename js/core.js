@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Noor Autos & Imports Ltd — Dealer Management System
+   Expo Technologies — Dealer Management System
    core.js : data store, formatting, router, UI kit, business rules.
    Plain browser JavaScript (no build step). Everything hangs off window.NA.
    ========================================================================== */
@@ -121,8 +121,8 @@
   }
 
   NA.defaultSettings = () => ({
-    company: 'Noor Autos & Imports Ltd',
-    tagline: 'Authorized BYD Dealership · Bangladesh',
+    company: 'Expo Technologies',
+    tagline: 'A concern of Livenger Group',
     vatRate: 0.15,
     advancePct: 0.30,
     labourRate: 2500,
@@ -917,7 +917,7 @@
       td,th{border:1px solid #ddd;padding:8px;text-align:left} th{background:#f6f6f6} .r{text-align:right}
       .sig{display:flex;justify-content:space-between;margin-top:70px}.sig div{border-top:1px solid #333;padding-top:6px;width:40%;text-align:center}
       .muted{color:#666}</style></head><body>
-      <div class="ph"><img src="${location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '')}assets/noor-logo.png"/><div class="muted" style="text-align:right">${esc(s.company)}<br>${esc(s.tagline)}</div></div>
+      <div class="ph"><img src="${location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '')}assets/expo-logo.png"/><div class="muted" style="text-align:right">${esc(s.company)}<br>${esc(s.tagline)}</div></div>
       ${html}<script>setTimeout(()=>window.print(),400)<\/script></body></html>`);
     w.document.close();
     return w;
@@ -963,7 +963,7 @@
     }
     if (sameSection) main.scrollTop = scroll; else main.scrollTop = 0;
     document.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.section === section));
-    document.title = (page.title || 'Noor Autos') + ' · Noor Autos DMS';
+    document.title = (page.title || 'Expo Technologies') + ' · Expo Technologies DMS';
     NA.emit('rendered', { section });
   };
   window.addEventListener('hashchange', () => NA.render());

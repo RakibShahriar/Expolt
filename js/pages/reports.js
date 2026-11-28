@@ -300,7 +300,7 @@
     return `<div class="rp-block rp-none">${NA.ui.empty(msg, icon || 'chart', act)}</div>`;
   }
   const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const fileName = (base, r) => 'noor-autos-' + base + '-' + (!r ? NA.today() : r.key === 'custom' ? r.from + '-to-' + r.to : slug(r.label)) + '.csv';
+  const fileName = (base, r) => 'expo-technologies-' + base + '-' + (!r ? NA.today() : r.key === 'custom' ? r.from + '-to-' + r.to : slug(r.label)) + '.csv';
   const round1 = (x) => Math.round(x * 10) / 10;
   function countBy(items, key) {
     const m = new Map();

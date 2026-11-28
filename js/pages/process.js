@@ -306,7 +306,7 @@
     approval: ['Bank approves', 'check-circle', 'The bank’s decision', 'The bank checks the customer and approves the loan amount.'],
     sanction: ['Sanction letter', 'mail', 'Letter from the bank', 'The bank issues its sanction letter. Record its number and the sanctioned amount on the order; the loan can’t be changed after that.'],
     documents: ['Bank documents', 'clipboard', 'Papers to the bank', 'The bank’s documents are completed and handed in: the quote, a copy of the invoice and the registration papers with the bank as co-owner.'],
-    disbursement: ['Bank pays', 'wallet', 'Bank disbursement', 'The bank pays Noor Autos. Record it as a “Bank Disbursement” payment: this step only closes with that payment, and Accounts confirms it like any other money.'],
+    disbursement: ['Bank pays', 'wallet', 'Bank disbursement', 'The bank pays Expo Technologies. Record it as a “Bank Disbursement” payment: this step only closes with that payment, and Accounts confirms it like any other money.'],
   };
   const BANK = [];
   NA.FLOW.bankSteps.forEach((b) => {

@@ -529,8 +529,8 @@
       received the vehicle described below from <b>${esc(NA.db.settings.company)}</b> in good condition, together with the accessories and documents
       listed on the handover form. I have inspected the vehicle and have been briefed on charging, safety features, the service schedule and the warranty terms.</p>
       ${vehicleTable(o)}
-      <p class="muted">Any issue found after delivery will be handled under the BYD warranty through the Noor Autos workshop (Gulshan).</p>
-      <div class="sig"><div>Customer signature &amp; date</div><div>Witness (Noor Autos)</div></div>`;
+      <p class="muted">Any issue found after delivery will be handled under the BYD warranty through the Expo Technologies workshop (Gulshan).</p>
+      <div class="sig"><div>Customer signature &amp; date</div><div>Witness (Expo Technologies)</div></div>`;
     ui.print('Acknowledgement ' + o.code, html);
   }
 
@@ -579,7 +579,7 @@
     const c = NA.customer(p.customerId || o.customerId) || {};
     const pending = B.paymentPending(p);
     const wa = c.mobile ? waNumber(c.mobile) : '';
-    const text = `Dear ${c.name || 'customer'}, Noor Autos has received ${F.money(p.amount)} (${p.method}) for your order ${o.code || ''}. Receipt ${p.receiptNo}.${pending ? ' It counts once our Accounts team confirms it.' : ''} Thank you.`;
+    const text = `Dear ${c.name || 'customer'}, Expo Technologies has received ${F.money(p.amount)} (${p.method}) for your order ${o.code || ''}. Receipt ${p.receiptNo}.${pending ? ' It counts once our Accounts team confirms it.' : ''} Thank you.`;
     const actions = [{ label: 'Done' }];
     if (wa) actions.push({ label: 'WhatsApp', icon: 'whatsapp', onClick: () => { window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); return false; } });
     // Stays open when pop-ups are blocked, so the person can allow them and press Print again.
@@ -1636,7 +1636,7 @@
       const isNext = i === cur;
       const may = s.key === 'disbursement' ? NA.can('payments.record') : edit;
       const sub = d ? 'Done on ' + F.date(d) + (s.key === 'sanction' && bk.sanctionRef ? ' · letter ' + bk.sanctionRef : '')
-        : isNext ? (s.key === 'disbursement' ? `The bank pays ${F.money(bk.loanAmount)} to Noor Autos` : 'Next') : '';
+        : isNext ? (s.key === 'disbursement' ? `The bank pays ${F.money(bk.loanAmount)} to Expo Technologies` : 'Next') : '';
       const act = d ? (live && edit && i === cur - 1 ? `<button class="btn btn-sm btn-link" data-act="bank-undo" data-step="${esc(s.key)}">Undo</button>` : '')
         : isNext && live && may ? `<button class="btn btn-sm btn-plain" data-act="bank-step" data-step="${esc(s.key)}">${s.key === 'disbursement' ? 'Record payment' : 'Mark done'}</button>` : '';
       return `<li class="${d ? 'done' : isNext ? 'next' : ''}"><span class="ic">${d ? NA.icon('check', 13) : i + 1}</span><div class="grow"><div class="t">${esc(s.label)}</div>${sub ? `<div class="s">${esc(sub)}</div>` : ''}</div>${act}</li>`;

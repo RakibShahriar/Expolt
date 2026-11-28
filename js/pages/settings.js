@@ -303,10 +303,10 @@
   /* ---------------------------------------------------------------- General (Managing Director) */
   const COMPANY_FIELDS = [
     { name: 'company', label: 'Company name', required: true, maxlength: 120 },
-    { name: 'tagline', label: 'Line under the name', placeholder: 'e.g. Authorized BYD Dealership · Bangladesh', maxlength: 160 },
+    { name: 'tagline', label: 'Line under the name', placeholder: 'e.g. A concern of Livenger Group', maxlength: 160 },
     { name: 'address', label: 'Head office address', placeholder: 'e.g. House 12, Sector 7, Uttara, Dhaka', maxlength: 200 },
     { name: 'phone', label: 'Phone', type: 'tel', placeholder: 'e.g. 09612-000000', maxlength: 40 },
-    { name: 'email', label: 'Email', type: 'email', placeholder: 'e.g. sales@noorautos.com.bd', maxlength: 120 },
+    { name: 'email', label: 'Email', type: 'email', placeholder: 'e.g. sales@expotechnologies.com', maxlength: 120 },
     { name: 'bin', label: 'VAT registration number (BIN)', placeholder: 'e.g. 004588127-0101', maxlength: 40 },
     { name: 'tin', label: 'Tax number (TIN)', placeholder: 'e.g. 548812004471', maxlength: 40 },
   ];
@@ -1075,7 +1075,7 @@
           <div class="gl-row st-row"><div class="gl-main"><b>Restore from a backup file</b><small>${sh ? 'Replaces the shared data for everyone' : 'Replaces everything on this computer'} with what is in the file. Document numbers carry on from today’s, so no invoice or receipt number is ever used twice.</small></div>
             ${NA.ui.btn('Choose file…', { icon: 'upload', act: 'import', attrs: lock })}<input type="file" accept=".json,application/json" data-import class="hidden"/></div>
           ${real ? `<div class="gl-row"><div class="gl-main"><b>Demo data</b><small>Not offered, because this system holds real business records.</small></div></div>`
-            : `<div class="gl-row st-row"><div class="gl-main"><b>Load demo data</b><small>A sample month of Noor Autos records, for training. Replaces everything${sh ? ' for everyone' : ''}.</small></div>
+            : `<div class="gl-row st-row"><div class="gl-main"><b>Load demo data</b><small>A sample month of Expo Technologies records, for training. Replaces everything${sh ? ' for everyone' : ''}.</small></div>
             ${NA.ui.btn('Load demo data', { kind: 'danger', act: 'reset-demo', attrs: lock })}</div>`}
           <div class="gl-row st-row"><div class="gl-main"><b>Start fresh</b><small>Removes every record — customers, orders, stock, service, staff — and keeps the company details, rules and locations. Use it once, when you begin entering your real business.</small></div>
             ${NA.ui.btn('Start fresh', { kind: 'danger', act: 'reset-empty', attrs: lock })}</div>
@@ -1126,12 +1126,12 @@
       const now = new Date().toISOString();
       NA.db.settings.lastBackupAt = now;
       NA.db.settings.lastBackupBy = meName();
-      const data = Object.assign({}, NA.db, { meta: Object.assign({}, NA.db.meta, { exportedAt: now, app: 'Noor Autos DMS', by: meName() }) });
+      const data = Object.assign({}, NA.db, { meta: Object.assign({}, NA.db.meta, { exportedAt: now, app: 'Expo Technologies DMS', by: meName() }) });
       const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'noor-autos-backup-' + NA.today() + '.json';
+      a.download = 'expo-technologies-backup-' + NA.today() + '.json';
       document.body.appendChild(a);
       a.click();
       setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
@@ -1146,8 +1146,8 @@
   }
 
   function validateBackup(obj) {
-    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return 'This file is not a Noor Autos backup.';
-    if (!obj.settings || typeof obj.settings !== 'object') return 'The file has no settings section — it is not a Noor Autos backup.';
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return 'This file is not a Expo Technologies backup.';
+    if (!obj.settings || typeof obj.settings !== 'object') return 'The file has no settings section — it is not a Expo Technologies backup.';
     const present = NA.COLLECTIONS.filter((c) => Array.isArray(obj[c]));
     if (present.length < NA.COLLECTIONS.length / 2 || !Array.isArray(obj.customers) || !Array.isArray(obj.orders)) return 'The file is missing customers / orders data — it may be damaged or from another program.';
     const bad = NA.COLLECTIONS.find((c) => obj[c] != null && !Array.isArray(obj[c]));
@@ -1378,7 +1378,7 @@
     if (hasRealData()) { NA.ui.toast('Demo data is not offered once real business records are in the system', 'error'); return; }
     eraseConfirm({
       title: 'Load demo data?', okLabel: 'Replace with demo data',
-      html: `<p>Every record ${shared() ? '<b>for everyone who signs in</b>' : 'on this computer'} is replaced by a sample month of Noor Autos records, for training.</p>
+      html: `<p>Every record ${shared() ? '<b>for everyone who signs in</b>' : 'on this computer'} is replaced by a sample month of Expo Technologies records, for training.</p>
         <p class="mt-12">Document numbers carry on from today’s. Download a backup first if you may need what is there now.</p>`,
     }).then((ok) => { if (ok) loadDemo(); });
   }

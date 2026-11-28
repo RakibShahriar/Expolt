@@ -879,7 +879,7 @@
         const md = mdOnly(a);
         const who = md || A.approverText(a) === 'Managing Director' ? 'the Managing Director' : A.approverText(a);
         const s = h >= 1 ? approverContact(a, md) : null;
-        const remind = s ? `<a class="td-round" href="${esc(waHref(s.phone, `Hello ${firstName(s.name)}, could you look at my request in Noor Autos DMS? ${a.title || k.label}`))}" target="_blank" rel="noopener" aria-label="Remind ${esc(s.name)} on WhatsApp" title="Remind on WhatsApp">${NA.icon('whatsapp', 17)}</a>` : '';
+        const remind = s ? `<a class="td-round" href="${esc(waHref(s.phone, `Hello ${firstName(s.name)}, could you look at my request in Expo Technologies DMS? ${a.title || k.label}`))}" target="_blank" rel="noopener" aria-label="Remind ${esc(s.name)} on WhatsApp" title="Remind on WhatsApp">${NA.icon('whatsapp', 17)}</a>` : '';
         return row({ icon: 'clock', tone: 'amber', title: a.title || k.label, sub: `Waiting for ${esc(who)} · ${esc(waitText(h))}`, href: A.link(a), right: remind });
       }
       const ok = a.status === 'approved';
