@@ -438,7 +438,7 @@
           ${local ? opt('browser', 'The data already in this browser', 'Moves what you have entered so far onto the server (' + esc(count(local)) + ').', false) : ''}
           ${opt('demo', 'Demo data', 'A sample month of Expo Technologies records, for training.', false)}
         </div>
-        <div class="field"><label>Your name</label><input name="name" required maxlength="60" list="setupStaff" placeholder="e.g. Shahnoor Sanjid" autocomplete="name"/><datalist id="setupStaff"></datalist>
+        <div class="field"><label>Your name</label><input name="name" required maxlength="60" list="setupStaff" placeholder="e.g. Admin" autocomplete="name"/><datalist id="setupStaff"></datalist>
           <small class="help">Use the same name as in the staff list, so your work is linked to you.</small></div>
         <div class="grid grid-2">${pinField('pin', 'Choose a PIN', 'new-password')}${pinField('pin2', 'Repeat the PIN', 'new-password')}</div>
         <div class="auth-error tone-red hidden"></div>
@@ -447,7 +447,7 @@
     const form = card.querySelector('form');
     const fillNames = () => {
       const kind = form.start.value;
-      const staff = kind === 'browser' ? (local.staff || []) : kind === 'demo' ? [{ name: 'Shahnoor Sanjid' }] : [];
+      const staff = kind === 'browser' ? (local.staff || []) : kind === 'demo' ? [{ name: 'Admin' }] : [];
       card.querySelector('#setupStaff').innerHTML = staff.map((s) => `<option value="${esc(s.name)}">`).join('');
     };
     form.addEventListener('change', fillNames); fillNames();

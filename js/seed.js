@@ -37,7 +37,7 @@
     /* ---------- Staff ---------- */
     const S = {};
     [
-      ['md', 'Shahnoor Sanjid', 'Managing Director', 0],
+      ['md', 'Admin', 'Managing Director', 0],
       ['sm', 'Tanvir Rahman', 'Sales Manager', 150000],
       ['c1', 'Nusrat Jahan', 'Sales Consultant', 65000],
       ['c2', 'Arif Hossain', 'Sales Consultant', 62000],
