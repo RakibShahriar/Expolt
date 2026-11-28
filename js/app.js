@@ -308,6 +308,19 @@
     }
   }
 
+  /** Demo copies saved in a browser before the rebrand: rename the sample Managing Director and company. */
+  function upgradeDemoBrand() {
+    let changed = false;
+    NA.db.staff.forEach((s) => {
+      if (s.role === 'Managing Director' && s.name === 'Shahnoor Sanjid') { s.name = 'Admin'; changed = true; }
+    });
+    const st = NA.db.settings;
+    if (st.currentUser === 'Shahnoor Sanjid') { st.currentUser = 'Admin'; changed = true; }
+    if (st.company === 'Noor Autos & Imports Ltd') { st.company = NA.defaultSettings().company; changed = true; }
+    if (st.tagline === 'Authorized BYD Dealership · Bangladesh') { st.tagline = NA.defaultSettings().tagline; changed = true; }
+    if (changed) NA.saveNow();
+  }
+
   async function boot() {
     NA.theme.set(NA.theme.get());
     if (await NA.sync.detect()) {
@@ -318,6 +331,7 @@
       const had = NA.load();
       const demo = !!(NA.sync.status && NA.sync.status.demo);   // online with no database connected yet
       if (!had) { NA.reset(demo); NA.ui.toast(demo ? 'Demo system with sample data. Changes stay in this browser only' : 'A new, empty system. Start in Settings: company details, then car models and prices', 'info'); }
+      else if (demo) upgradeDemoBrand();
     }
     upgradeData();
     shell();
